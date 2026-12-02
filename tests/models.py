@@ -3,7 +3,7 @@ from django.db.models.signals import pre_save
 from django.utils import timezone as django_timezone
 from jsonfield import JSONField as JSONFieldThirdParty
 
-from dirtyfields import DirtyFieldsMixin
+from dirtyfields import DefaultDirtyFieldsMixin, DirtyFieldsMixin
 from dirtyfields.compare import timezone_support_compare
 
 
@@ -74,6 +74,12 @@ class CurrentDatetimeModelTest(DirtyFieldsMixin, models.Model):
         {'timezone_to_set': django_timezone.get_current_timezone()},
     )
     datetime_field = models.DateTimeField(default=django_timezone.now)
+
+
+class DefaultDirtyFieldsModelTest(DefaultDirtyFieldsMixin, models.Model):
+    boolean = models.BooleanField(default=True)
+    characters = models.CharField(blank=True, max_length=80)
+    updated_at = models.DateTimeField(auto_now=True)
 
 
 class AutoNowDatetimeModel(DirtyFieldsMixin, models.Model):

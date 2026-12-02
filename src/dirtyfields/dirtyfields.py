@@ -1,9 +1,12 @@
+from collections.abc import Iterable
 from copy import deepcopy
+from typing import Any
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files import File
 from django.db.models import DateField, DateTimeField
+from django.db.models.base import ModelBase
 from django.db.models.expressions import BaseExpression
 from django.db.models.expressions import Combinable
 from django.db.models.signals import post_save, m2m_changed
@@ -197,11 +200,17 @@ class DefaultDirtyFieldsMixin(DirtyFieldsMixin):
     Save dirty fields automatically when calling save()
     """
 
-    def save(self, *args, save_all=False, **kwargs):
-        if save_all:
-            super().save(*args, **kwargs)
-        else:
-            self.save_dirty_fields()
+    def save(
+        self,
+        *,
+        save_all: bool = False,
+        force_insert: bool | tuple[ModelBase, ...] = False,
+        update_fields: Iterable[str] | None = None,
+        **kwargs: Any,
+    ) -> None:
+        if update_fields is None and not save_all and not force_insert and not self._state.adding:
+            update_fields = self.get_dirty_fields(check_relationship=True).keys()
+        super().save(force_insert=force_insert, update_fields=update_fields, **kwargs)
 
 
 def reset_state(sender, instance, **kwargs):
