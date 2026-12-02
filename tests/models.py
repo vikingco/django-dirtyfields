@@ -3,9 +3,8 @@ from django.db.models.signals import pre_save
 from django.utils import timezone as django_timezone
 from jsonfield import JSONField as JSONFieldThirdParty
 
-from dirtyfields import DirtyFieldsMixin
+from dirtyfields import DefaultDirtyFieldsMixin, DirtyFieldsMixin
 from dirtyfields.compare import timezone_support_compare
-from tests.utils import is_postgresql_env_with_jsonb_field
 
 
 class ModelTest(DirtyFieldsMixin, models.Model):
@@ -77,6 +76,12 @@ class CurrentDatetimeModelTest(DirtyFieldsMixin, models.Model):
     datetime_field = models.DateTimeField(default=django_timezone.now)
 
 
+class DefaultDirtyFieldsModelTest(DefaultDirtyFieldsMixin, models.Model):
+    boolean = models.BooleanField(default=True)
+    characters = models.CharField(blank=True, max_length=80)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 class AutoNowDatetimeModel(DirtyFieldsMixin, models.Model):
     datetime_field = models.DateTimeField(auto_now=True)
     date_field = models.DateField(auto_now=True)
@@ -131,11 +136,8 @@ class DoubleForeignKeyModelTest(DirtyFieldsMixin, models.Model):
                               on_delete=models.CASCADE)
 
 
-if is_postgresql_env_with_jsonb_field():
-    from django.contrib.postgres.fields import JSONField as JSONBField
-
-    class ModelWithJSONBFieldTest(DirtyFieldsMixin, models.Model):
-        jsonb_field = JSONBField()
+class ModelWithJSONBFieldTest(DirtyFieldsMixin, models.Model):
+    jsonb_field = models.JSONField()
 
 
 class ModelWithJSONFieldThirdPartyTest(DirtyFieldsMixin, models.Model):
@@ -173,3 +175,7 @@ class BinaryModelTest(DirtyFieldsMixin, models.Model):
 
 class FileFieldModel(DirtyFieldsMixin, models.Model):
     file1 = models.FileField(upload_to="file1/")
+
+
+class ImageFieldModel(DirtyFieldsMixin, models.Model):
+    image1 = models.ImageField(upload_to="image1/")
