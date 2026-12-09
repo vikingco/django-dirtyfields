@@ -8,6 +8,73 @@ unreleased
 
 
 
+.. _v1.9.9:
+
+1.9.9 (2026-01-22)
+------------------
+
+*New:*
+    - Confirm support for Django 6.0.
+      Note that Django 6.0 now refreshes or defers (depending on your database)
+      fields that are expressions after :code:`Model.save()`.
+      A field that is refreshed by this mechanism will now appear as dirty if
+      it is subsequently changed in-memory, when previously it wouldn't.
+      See https://docs.djangoproject.com/en/6.0/ref/models/expressions/#f-assignments-are-refreshed-after-model-save
+      and https://code.djangoproject.com/ticket/27222.
+
+
+.. _v1.9.8:
+
+1.9.8 (2025-11-17)
+------------------
+
+*New:*
+    - Confirm support for Python 3.14
+    - Confirm support for Django 5.2
+    - Drop support for Python 3.9
+    - Drop support for Django 2.2
+    - Drop support for Django 3.0
+    - Drop support for Django 3.1
+
+
+.. _v1.9.7:
+
+1.9.7 (2025-03-22)
+------------------
+
+*Bugfix*
+    - Fix :code:`Model.refresh_from_db()` so calling it with 3 positional args works.
+
+
+.. _v1.9.6:
+
+1.9.6 (2025-02-07)
+------------------
+
+*Bugfix*
+    - Allow passing :code:`from_queryset` argument to :code:`Model.refresh_from_db()` in Django 5.1+
+
+
+.. _v1.9.5:
+
+1.9.5 (2024-11-09)
+------------------
+
+*Bugfix*
+    - Fixed error in PyPI publish process
+
+
+.. _v1.9.4:
+
+1.9.4 (2024-11-09)
+------------------
+
+*New:*
+    - Confirm support for Python 3.13
+    - Confirm support for Django 5.1
+    - Drop support for Python 3.8
+
+
 .. _v1.9.3:
 
 1.9.3 (2024-05-24)
